@@ -1,0 +1,157 @@
+<!doctype html>
+
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catálogo - Hamburguesas Caseras</title>
+  <style>
+    :root{--accent:#d9534f;--dark:#222;--muted:#666;--card-bg:#fff}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f7f7f7;color:var(--dark)}
+    header{background:linear-gradient(90deg, rgba(217,83,79,0.95), rgba(220,120,85,0.95)), url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1400&q=60') center/cover no-repeat;color:white;padding:48px 20px}
+    .container{max-width:1100px;margin:0 auto}
+    .brand{display:flex;align-items:center;gap:16px}
+    .logo{width:64px;height:64px;border-radius:12px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-weight:700}
+    h1{margin:0;font-size:32px}
+    p.lead{margin:8px 0 0;color:rgba(255,255,255,0.95)}/* Filters / intro */
+.intro{padding:20px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0));margin-top: -8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;padding:22px}
+
+.card{background:var(--card-bg);border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.06);display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover}
+.card-body{padding:14px;flex:1;display:flex;flex-direction:column}
+.card h3{margin:0 0 6px;font-size:18px}
+.price{font-weight:700;color:var(--accent)}
+.desc{color:var(--muted);font-size:14px;margin-bottom:10px}
+
+.actions{margin-top:auto;display:flex;gap:8px;align-items:center}
+.qty{display:flex;align-items:center;background:#f1f1f1;border-radius:8px;overflow:hidden}
+.qty button{border:0;background:transparent;padding:8px 10px;cursor:pointer;font-weight:700}
+.qty input{width:40px;border:0;background:transparent;text-align:center;font-weight:700}
+.btn{background:var(--accent);color:white;border:0;padding:10px 12px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.secondary{background:#444;color:white}
+
+footer{padding:18px;text-align:center;color:#444;font-size:14px}
+
+@media (max-width:520px){h1{font-size:22px}.card img{height:150px}}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo">🍔</div>
+        <div>
+          <h1>Hamburguesas Caseras — Catálogo</h1>
+          <p class="lead">Sabores hechos en casa, con ingredientes frescos. Elige, ajusta cantidad y manda tu pedido por WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </header>  <section class="intro container">
+    <p style="margin:0 0 8px"><strong>Ofertas destacadas:</strong> Combos con papas y bebida. Promoción válida hasta agotar existencias.</p>
+  </section>  <main class="container">
+    <div class="grid" id="catalog">
+      <!-- Sencilla -->
+      <article class="card" data-name="Hamburguesa Sencilla" data-price="20">
+        <img src="https://i.postimg.cc/Fs09Bwdr/LLp-BIix1.jpg"" alt="Hamburguesa sencilla">
+        <div class="card-body">
+          <h3>Hamburguesa Sencilla <span class="price">Bs10</span></h3>
+          <p class="desc">Pan artesanal, carne clásica hecha a la plancha, queso y vegetales frescos.</p>
+          <div class="actions">
+            <div class="qty">
+              <button class="dec">-</button>
+              <input type="number" value="1" min="1">
+              <button class="inc">+</button>
+            </div>
+            <a class="btn order" href="#">Enviar por WhatsApp</a>
+          </div>
+        </div>
+      </article><!-- Doble Carne -->
+  <article class="card" data-name="Hamburguesa Doble Carne" data-price="35">
+    <img src="https://i.postimg.cc/fbxfPzc2/29cc8e-d71742bc6ab84e769b4937b344c72ebd-mv2.jpg" alt="Hamburguesa doble carne">
+    <div class="card-body">
+      <h3>Hamburguesa Doble Carne <span class="price">Bs25</span></h3>
+      <p class="desc">Dos carnes jugosas, queso derretido y pan tostado. Ideal para los que aman el sabor intenso.</p>
+      <div class="actions">
+        <div class="qty">
+          <button class="dec">-</button>
+          <input type="number" value="1" min="1">
+          <button class="inc">+</button>
+        </div>
+        <a class="btn order" href="#">Enviar por WhatsApp</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Salchipapas -->
+  <article class="card" data-name="Salchipapas" data-price="18">
+    <img src="https://i.postimg.cc/WztrsTZT/emplatado-final-de-las-salchipapas-(1).jpg" alt="Salchipapas">
+    <div class="card-body">
+      <h3>Salchipapas <span class="price">Bs10</span></h3>
+      <p class="desc">Papas crocantes con salchicha a la plancha, salsas especiales y toque casero.</p>
+      <div class="actions">
+        <div class="qty">
+          <button class="dec">-</button>
+          <input type="number" value="1" min="1">
+          <button class="inc">+</button>
+        </div>
+        <a class="btn order" href="#">Enviar por WhatsApp</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Hamburguesa Completa -->
+  <article class="card" data-name="Hamburguesa Completa" data-price="30">
+    <img src="https://i.postimg.cc/6QwvydZk/083938-666x468.jpg" alt="Hamburguesa completa">
+    <div class="card-body">
+      <h3>Hamburguesa Completa <span class="price">Bs15</span></h3>
+      <p class="desc">Carne, jamón, queso, huevo, vegetales y salsas. Una opción completa y deliciosa.</p>
+      <div class="actions">
+        <div class="qty">
+          <button class="dec">-</button>
+          <input type="number" value="1" min="1">
+          <button class="inc">+</button>
+        </div>
+        <a class="btn order" href="#">Enviar por WhatsApp</a>
+      </div>
+    </div>
+  </article>
+
+</div>
+
+  </main>  <section class="container" style="padding:20px 0; text-align:center;">
+    <h2 style="margin-bottom:10px; font-size:22px;">Pago con QR</h2>
+    <p style="margin:0 0 12px; color:#444;">Escanea el siguiente código QR para realizar tu pago. Número asociado: <strong>+591 78725063</strong></p>
+    <img src="https://i.postimg.cc/258XnBNz/IMG-20251120-WA0018.jpg" alt="Código QR de pago" style="width:260px; max-width:100%; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+  </section>  <footer>
+    <div class="container">© 2025 Hamburguesas Caseras — Todos los derechos reservados. | Pedido directo por WhatsApp: <strong>+591 69847523</strong></div>
+  </footer>  <script>
+    // Número de WhatsApp (Bolivia). Usa el código internacional sin + ni espacios.
+    const WA_NUMBER = '59178725063';
+
+    function initCard(card){
+      const dec = card.querySelector('.dec');
+      const inc = card.querySelector('.inc');
+      const input = card.querySelector('input[type="number"]');
+      const order = card.querySelector('.order');
+      const name = card.dataset.name || 'Pedido';
+      const price = parseFloat(card.dataset.price) || 0;
+
+      dec.addEventListener('click', ()=>{ if(input.value>1) input.value = parseInt(input.value)-1; });
+      inc.addEventListener('click', ()=>{ input.value = parseInt(input.value)+1; });
+
+      order.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const qty = parseInt(input.value)||1;
+        const total = (qty * price).toFixed(2);
+        const text = `Hola! Quiero ordenar ${qty} x ${name} (Bs ${price} c/u). Total: Bs ${total}.\nDirección: \nHorario preferido: `;
+        const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+        window.open(url, '_blank');
+      });
+    }
+
+    document.querySelectorAll('.card').forEach(initCard);
+  </script></body>
+</html>
